@@ -29,7 +29,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { init } = usePuterStore();
 
   useEffect(() => {
-    init()
+    // 1. Dynamically inject the Puter script
+    const scriptId = "puter-sdk";
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://js.puter.com/v2/";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
+    // 2. Initialize the store
+    init();
   }, [init]);
 
   return (
@@ -41,7 +52,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <script src="https://js.puter.com/v2/"></script>
         {children}
         <ScrollRestoration />
         <Scripts />
